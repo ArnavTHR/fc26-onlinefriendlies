@@ -25,14 +25,14 @@ function Diagram({ index, small = false }: { index: number; small?: boolean }) {
                 cx={x}
                 cy={y}
                 r={small ? 10 : 9}
-                fill="#65eba9"
+                fill="#2dd4bf"
                 opacity=".11"
               />
               <circle
                 cx={x}
                 cy={y}
                 r={small ? 8 : 5}
-                fill={i ? "#65eba9" : "#fafbf9"}
+                fill={i ? "#2dd4bf" : "#fafbf9"}
               />
               {!small && (
                 <text
@@ -41,7 +41,7 @@ function Diagram({ index, small = false }: { index: number; small?: boolean }) {
                   textAnchor="middle"
                   fontSize="8"
                   fontWeight="700"
-                  fill="#b2bcb4"
+                  fill="#8db3b8"
                 >
                   {role}
                 </text>

@@ -368,8 +368,8 @@ export default function Page() {
       <header>
         <nav>
           <MatchBall />
-          <strong>Kickoff</strong>
-          <span className="tag">FC 26</span>
+          <strong>FC 26</strong>
+          <span className="tag">DRAFT</span>
           {!room && (
             <div className="quick">
               <a href="#ratings">Player stats</a>
@@ -431,10 +431,10 @@ export default function Page() {
           >
             <defs>
               <linearGradient id="arc">
-                <stop stopColor="#3870ff" stopOpacity="0" />
-                <stop offset=".36" stopColor="#4aa5ff" />
-                <stop offset=".64" stopColor="#6649ff" />
-                <stop offset="1" stopColor="#80faff" />
+                <stop stopColor="#05383e" stopOpacity="0" />
+                <stop offset=".36" stopColor="#0d7a82" />
+                <stop offset=".64" stopColor="#14b8a6" />
+                <stop offset="1" stopColor="#5eead4" />
               </linearGradient>
             </defs>
             {Array.from({ length: 22 }, (_, i) => (
@@ -1282,16 +1282,16 @@ export default function Page() {
                 <div className="fullstats">
                   {(p[2] === "GK" ? keeper : stats).map((x, i) => (
                     <span key={x}>
-                      {x}
                       <b>{attributes[selected]?.[i] ?? "–"}</b>
                       <i className="meter">
                         <i
                           style={{
-                            width: (attributes[selected]?.[i] ?? 0) + "%",
+                            height: (attributes[selected]?.[i] ?? 0) + "%",
                             animationDelay: i * 42 + "ms",
                           }}
                         />
                       </i>
+                      <em>{x}</em>
                     </span>
                   ))}
                 </div>

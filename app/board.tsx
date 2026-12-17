@@ -32,8 +32,8 @@ function Field() {
     >
       <defs>
         <linearGradient id="turf" x1="0" x2="0" y1="0" y2="1">
-          <stop stopColor="#112238" />
-          <stop offset="1" stopColor="#124450" />
+          <stop stopColor="#051317" />
+          <stop offset="1" stopColor="#082d2f" />
         </linearGradient>
       </defs>
       <polygon fill="url(#turf)" points={box(0, 0, 68, 105)} />
@@ -41,26 +41,26 @@ function Field() {
         <polygon
           key={i}
           points={box(0, 15 * i, 68, 7.5)}
-          fill="#7dbbc5"
-          opacity=".043"
+          fill="#4cc9be"
+          opacity=".05"
         />
       ))}
-      <g fill="none" stroke="#a4cddd" strokeOpacity=".54" strokeWidth="1.6">
+      <g fill="none" stroke="#6fc7c0" strokeOpacity=".54" strokeWidth="1.6">
         <polygon points={box(0, 0, 68, 105)} />
         <polyline points={point(0, 52.5) + " " + point(68, 52.5)} />
         <polyline points={arc(34, 52.5, 9.15, 0, 360)} />
-        <polygon points={arc(34, 52.5, 0.42, 0, 360)} fill="#c5efff" />
+        <polygon points={arc(34, 52.5, 0.42, 0, 360)} fill="#99f6e4" />
         {[0, 105].map((y) => (
           <g key={y}>
             <polygon points={box(13.84, y, 40.32, y ? -16.5 : 16.5)} />
             <polygon points={box(24.84, y, 18.32, y ? -5.5 : 5.5)} />
             <polygon
               points={box(30.34, y, 7.32, y ? 1.8 : -1.8)}
-              fill="#8ac8ee22"
+              fill="#2dd4bf22"
             />
             <polygon
               points={arc(34, y ? 94 : 11, 0.36, 0, 360)}
-              fill="#c5efff"
+              fill="#99f6e4"
             />
             <polyline
               points={arc(34, y ? 94 : 11, 9.15, y ? -143 : 37, y ? -37 : 143)}
@@ -402,32 +402,35 @@ export default function Board({
                 <div className="skills">
                   {(person[2] === "GK"
                     ? [
-                        "Diving",
-                        "Handling",
-                        "Kicking",
-                        "Reflexes",
-                        "Speed",
-                        "Positioning",
+                        ["DIV", "Diving"],
+                        ["HAN", "Handling"],
+                        ["KIC", "Kicking"],
+                        ["REF", "Reflexes"],
+                        ["SPD", "Speed"],
+                        ["POS", "Positioning"],
                       ]
                     : [
-                        "Pace",
-                        "Shooting",
-                        "Passing",
-                        "Dribbling",
-                        "Defending",
-                        "Physical",
+                        ["PAC", "Pace"],
+                        ["SHO", "Shooting"],
+                        ["PAS", "Passing"],
+                        ["DRI", "Dribbling"],
+                        ["DEF", "Defending"],
+                        ["PHY", "Physical"],
                       ]
-                  ).map((name, i) => (
-                    <div key={i}>
-                      <span>{name}</span>
+                  ).map(([short, fullName], i) => (
+                    <div
+                      key={i}
+                      title={`${fullName}: ${attributes[active]?.[i] ?? "–"}`}
+                    >
+                      <b>{attributes[active]?.[i] ?? "–"}</b>
                       <i>
                         <em
                           style={{
-                            width: (attributes[active]?.[i] ?? 0) + "%",
+                            height: (attributes[active]?.[i] ?? 0) + "%",
                           }}
                         />
                       </i>
-                      <b>{attributes[active]?.[i] ?? "–"}</b>
+                      <span>{short}</span>
                     </div>
                   ))}
                 </div>
