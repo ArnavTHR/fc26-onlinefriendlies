@@ -1,4 +1,4 @@
-# Kickoff — FC 26 Draft
+# Kickoff : FC 26 Draft
 
 Draft a football squad with a friend or build a starting XI on your own.
 
